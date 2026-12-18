@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>At a Cozy London Café — Homework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --wine: #5C1E2E;
+      --wine-dark: #451522;
+      --wine-soft: #F7ECEF;
+      --gold: #B8873A;
+      --gold-soft: #FCF5E8;
+      --bg: #F3E8E2;
+      --card: #FDF9F6;
+      --white: #FFFFFF;
+      --green: #3D6B52;
+      --green-soft: #EAF4EE;
+      --red: #9B2E22;
+      --red-soft: #FBECEB;
+      --text: #2C1E21;
+      --muted: #6E5A5E;
+      --border: #E8DCD6;
+      --shadow: 0 10px 30px rgba(92, 30, 46, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 249, 246, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      background: var(--wine);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--wine);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .voice-select {
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      max-width: 210px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .voice-select:focus {
+      border-color: var(--wine);
+    }
+
+    .speed-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .speed-btn {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .speed-btn.active {
+      background: var(--wine);
+      color: #FFF;
+    }
+
+    .score-pill {
+      background: var(--gold-soft);
+      border: 1px solid #E9D2A8;
+      color: #7A5418;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Progress Dots */
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 34px;
+      height: 7px;
+      border-radius: 999px;
+      background: #DFCFC7;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      padding: 0;
+    }
+
+    .dot:hover {
+      background: #C7B0A5;
+    }
+
+    .dot.visited {
+      background: var(--gold);
+    }
+
+    .dot.active {
+      background: var(--wine);
+      width: 44px;
+    }
+
+    /* Main Card */
+    .stage-card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 28px 32px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen-label {
+      display: inline-block;
+      background: var(--wine-soft);
+      color: var(--wine);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .screen-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--wine);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .screen-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    /* Speaker Button */
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--wine-soft);
+      color: var(--wine);
+      border: 1px solid #E6CFD5;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .speak-btn:hover {
+      background: var(--wine);
+      color: #FFF;
+      border-color: var(--wine);
+    }
+
+    .speak-btn.icon-only {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      font-size: 15px;
+    }
+
+    /* Screen 1: Grammar Guide */
+    .schema-section {
+      margin-bottom: 22px;
+    }
+
+    .schema-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .schema-heading {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grammar-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 8px;
+      color: #FFF;
+      margin-bottom: 10px;
+    }
+
+    .badge-wine { background: var(--wine); }
+    .badge-gold { background: var(--gold); }
+    .badge-green { background: var(--green); }
+
+    .grammar-rule {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .example-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .example-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+      padding: 5px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .example-item:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .example-item b {
+      color: var(--text);
+    }
+
+    .be-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .be-pill {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .be-pill:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .be-pill-top {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--wine);
+      margin-bottom: 4px;
+    }
+
+    .be-pill-ex {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .formula-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .f-chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .f-wine { background: var(--wine-soft); color: var(--wine); border: 1px solid #E6CFD5; }
+    .f-gold { background: var(--gold-soft); color: #7A5418; border: 1px solid #E9D2A8; }
+    .f-green { background: var(--green-soft); color: var(--green); border: 1px solid #C6DFD1; }
+    .f-arrow { color: var(--muted); font-weight: 700; }
+
+    .trap-fix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .trap-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+
+    .trap-line {
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .fix-line {
+      color: var(--green);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Screen 2: Word Bank */
+    .wb-group {
+      margin-bottom: 20px;
+    }
+
+    .wb-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .wb-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .wb-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .wb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .word-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .word-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(92, 30, 46, 0.07);
+    }
+
+    .word-card.playing {
+      border-color: var(--wine);
+      background: var(--wine-soft);
+      transform: scale(0.98);
+    }
+
+    .word-emoji {
+      font-size: 24px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .word-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .word-en {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .word-ipa {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Exercises 1 & 2: Multiple Choice Cards */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .q-card.correct {
+      border-color: var(--green);
+      background: #F6FBF8;
+    }
+
+    .q-card.wrong {
+      border-color: var(--red);
+      background: #FFF9F9;
+    }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-sentence {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 58px;
+      text-align: center;
+      border-bottom: 2px dashed var(--gold);
+      color: var(--wine);
+      font-weight: 800;
+      padding: 0 6px;
+      margin: 0 3px;
+    }
+
+    .q-card.correct .blank-slot {
+      border-bottom-style: solid;
+      border-bottom-color: var(--green);
+      color: var(--green);
+    }
+
+    .q-options {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .opt-btn {
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 9px 20px;
+      min-width: 64px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--wine);
+      background: var(--wine-soft);
+      color: var(--wine);
+    }
+
+    .opt-btn.selected-correct {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFF;
+    }
+
+    .opt-btn.selected-wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .q-feedback {
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .q-feedback.ok { color: var(--green); }
+    .q-feedback.err { color: var(--red); }
+
+    /* Exercise 3: Word Tile Puzzles */
+    .puzzle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .puzzle-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .puzzle-card.solved {
+      border-color: var(--green);
+      background: #F6FBF8;
+    }
+
+    .puzzle-prompt {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .answer-tray {
+      min-height: 54px;
+      background: var(--card);
+      border: 2px dashed #D8C7BF;
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .puzzle-card.solved .answer-tray {
+      border-style: solid;
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .tray-placeholder {
+      font-size: 13.5px;
+      color: #9C8A8E;
+      font-style: italic;
+    }
+
+    .tile-bank {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .word-tile {
+      font-family: 'Manrope', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1.5px solid #DEC9C0;
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 5px rgba(92, 30, 46, 0.05);
+    }
+
+    .word-tile:hover {
+      border-color: var(--wine);
+      background: var(--wine-soft);
+      color: var(--wine);
+      transform: translateY(-1px);
+    }
+
+    .word-tile.in-tray {
+      background: var(--wine);
+      border-color: var(--wine);
+      color: #FFF;
+    }
+
+    .puzzle-card.solved .word-tile.in-tray {
+      background: var(--green);
+      border-color: var(--green);
+      cursor: default;
+    }
+
+    .puzzle-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      font-family: 'Manrope', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-sm.primary {
+      background: var(--wine);
+      border-color: var(--wine);
+      color: #FFF;
+    }
+
+    .btn-sm.primary:hover {
+      background: var(--wine-dark);
+    }
+
+    .btn-sm:hover:not(.primary) {
+      border-color: var(--wine);
+      color: var(--wine);
+    }
+
+    /* Exercise 4: Order Builder */
+    .builder-step {
+      margin-bottom: 20px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--wine);
+      margin-bottom: 10px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .menu-item {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: 'Manrope', sans-serif;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .menu-item:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .menu-item.selected {
+      border-color: var(--green);
+      background: var(--green-soft);
+      box-shadow: 0 4px 14px rgba(61, 107, 82, 0.14);
+    }
+
+    .menu-emoji {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .menu-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .order-result-card {
+      background: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 8px;
+    }
+
+    .order-result-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--wine);
+      margin-bottom: 14px;
+    }
+
+    .order-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    .order-highlight {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .full-order-btn {
+      width: 100%;
+      margin-top: 6px;
+      background: var(--wine);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .full-order-btn:hover {
+      background: var(--wine-dark);
+    }
+
+    /* Screen 7: Finish & Send */
+    .finish-hero {
+      text-align: center;
+      background: var(--gold-soft);
+      border: 1.5px solid #E9D2A8;
+      border-radius: 18px;
+      padding: 22px 16px;
+      margin-bottom: 20px;
+    }
+
+    .big-score {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--wine);
+      margin-bottom: 4px;
+    }
+
+    .score-sub {
+      font-size: 14.5px;
+      color: #7A5418;
+      font-weight: 600;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .bd-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .bd-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .bd-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--wine);
+    }
+
+    .bd-order-text {
+      font-size: 13px;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .mood-section {
+      margin-bottom: 20px;
+    }
+
+    .mood-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .mood-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mood-btn {
+      flex: 1;
+      min-width: 130px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mood-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .mood-btn.selected {
+      background: var(--wine-soft);
+      border-color: var(--wine);
+      color: var(--wine);
+    }
+
+    .send-btn {
+      width: 100%;
+      background: var(--green);
+      color: #FFF;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px rgba(61, 107, 82, 0.22);
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: #2F5641;
+      transform: translateY(-1px);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .send-status {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .send-status.success {
+      display: block;
+      background: var(--green-soft);
+      border: 1.5px solid var(--green);
+      color: var(--green);
+    }
+
+    .send-status.error {
+      display: block;
+      background: var(--red-soft);
+      border: 1.5px solid var(--red);
+      color: var(--red);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      width: 100%;
+      max-width: 820px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-prev {
+      background: var(--white);
+      color: var(--wine);
+      border: 1.5px solid #D9C4CA;
+    }
+
+    .nav-prev:hover:not(:disabled) {
+      background: var(--wine-soft);
+      border-color: var(--wine);
+    }
+
+    .nav-prev:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-next {
+      background: var(--wine);
+      color: #FFF;
+      border: 1.5px solid var(--wine);
+    }
+
+    .nav-next:hover:not(:disabled) {
+      background: var(--wine-dark);
+    }
+
+    .nav-next:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-counter {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .topbar { padding: 10px 14px; }
+      .brand-title { font-size: 15px; }
+      .stage-card { padding: 20px 16px 24px; border-radius: 16px; }
+      .screen-title { font-size: 23px; }
+      .grid-3, .be-pills, .trap-fix-grid, .breakdown-grid {
+        grid-template-columns: 1fr;
+      }
+      .voice-select { max-width: 160px; font-size: 12px; }
+      .nav-btn { padding: 11px 16px; font-size: 14px; }
+      .nav-counter { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-pill">ALINA · LONDON</span>
+        <span class="brand-title">At a Cozy London Café · Homework</span>
+      </div>
+      <div class="controls">
+        <select id="voiceSelect" class="voice-select" aria-label="Select English Voice">
+          <option value="">Loading voices...</option>
+        </select>
+        <div class="speed-group" role="group" aria-label="Speech Speed">
+          <button id="speedClear" class="speed-btn active" type="button" onclick="setSpeed('clear')">🎙 Clear</button>
+          <button id="speedSlow" class="speed-btn" type="button" onclick="setSpeed('slow')">🐢 Slow</button>
+        </div>
+        <div class="score-pill" id="scorePill">⭐ 0 / 19</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <!-- 7 Progress Dots -->
+    <nav class="progress-dots" id="progressDots" aria-label="Homework Screens"></nav>
+
+    <!-- Active Screen Card -->
+    <section class="stage-card" id="stageCard"></section>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <button id="prevBtn" class="nav-btn nav-prev" type="button" onclick="goPrev()">← Previous</button>
+      <div id="navCounter" class="nav-counter">1 / 7 · Grammar Guide</div>
+      <button id="nextBtn" class="nav-btn nav-next" type="button" onclick="goNext()">Next →</button>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. SPEECH SYNTHESIS (ENGLISH VOICES ONLY)
+    // =========================================================
+    let speechRate = 0.88;
+    let englishVoices = [];
+    let selectedVoice = null;
+
+    const PREFERRED_VOICES = [
+      'Microsoft Libby',
+      'Microsoft Sonia',
+      'Microsoft Ryan',
+      'Google UK English Female',
+      'Google UK English Male',
+      'Apple Daniel',
+      'Daniel',
+      'Apple Serena',
+      'Serena',
+      'Apple Martha',
+      'Martha',
+      'Google US English',
+      'Microsoft Aria',
+      'Microsoft Jenny',
+      'Apple Samantha',
+      'Samantha'
+    ];
+
+    function loadEnglishVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      const filtered = all.filter(v => /^(en|en[-_])/i.test(v.lang));
+
+      // Sort by preferred natural voices first
+      filtered.sort((a, b) => {
+        const idxA = PREFERRED_VOICES.findIndex(p => a.name.toLowerCase().includes(p.toLowerCase()));
+        const idxB = PREFERRED_VOICES.findIndex(p => b.name.toLowerCase().includes(p.toLowerCase()));
+        const scoreA = idxA === -1 ? 999 : idxA;
+        const scoreB = idxB === -1 ? 999 : idxB;
+        if (scoreA !== scoreB) return scoreA - scoreB;
+        return a.name.localeCompare(b.name);
+      });
+
+      englishVoices = filtered;
+      const select = document.getElementById('voiceSelect');
+      if (!select) return;
+
+      if (englishVoices.length === 0) {
+        select.innerHTML = '<option value="">Default English</option>';
+        selectedVoice = null;
+        return;
+      }
+
+      const prevName = selectedVoice ? selectedVoice.name : null;
+      select.innerHTML = englishVoices.map((v, i) => {
+        const shortName = v.name.replace(/Microsoft |Google |Apple /g, '');
+        return `<option value="${i}">${shortName}</option>`;
+      }).join('');
+
+      let keepIdx = 0;
+      if (prevName) {
+        const found = englishVoices.findIndex(v => v.name === prevName);
+        if (found !== -1) keepIdx = found;
+      }
+      select.value = String(keepIdx);
+      selectedVoice = englishVoices[keepIdx];
+    }
+
+    document.getElementById('voiceSelect').addEventListener('change', function () {
+      const idx = parseInt(this.value, 10);
+      if (!isNaN(idx) && englishVoices[idx]) {
+        selectedVoice = englishVoices[idx];
+        speakText('Hello Alina! Welcome to the London café.');
+      }
+    });
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadEnglishVoices;
+      loadEnglishVoices();
+    }
+
+    function setSpeed(mode) {
+      speechRate = mode === 'slow' ? 0.68 : 0.88;
+      document.getElementById('speedClear').classList.toggle('active', mode === 'clear');
+      document.getElementById('speedSlow').classList.toggle('active', mode === 'slow');
+    }
+
+    function speakText(text, cardEl) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = selectedVoice ? selectedVoice.lang : 'en-GB';
+        if (selectedVoice) utter.voice = selectedVoice;
+        utter.rate = speechRate;
+        utter.pitch = 1;
+
+        if (cardEl) {
+          cardEl.classList.add('playing');
+          utter.onend = () => cardEl.classList.remove('playing');
+          utter.onerror = () => cardEl.classList.remove('playing');
+          setTimeout(() => cardEl.classList.remove('playing'), 2200);
+        }
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore speech synthesis errors gracefully
+      }
+    }
+
+    // =========================================================
+    // 2. DATA & STATE
+    // =========================================================
+    const SCREEN_NAMES = [
+      'Grammar Guide',
+      'Café Word Bank',
+      'Exercise 1: a / an / some',
+      'Exercise 2: am / is / are',
+      'Exercise 3: Make It Polite',
+      'Exercise 4: My Café Order',
+      'Finish & Send'
+    ];
+
+    const WORD_BANK = [
+      {
+        title: 'a — 1 item (consonant sound)',
+        color: '#5C1E2E',
+        items: [
+          { emoji: '🥐', text: 'a croissant', ipa: '/ə ˈkwæsɒ̃/' },
+          { emoji: '🧁', text: 'a muffin', ipa: '/ə ˈmʌfɪn/' },
+          { emoji: '🥪', text: 'a sandwich', ipa: '/ə ˈsænwɪdʒ/' },
+          { emoji: '🍪', text: 'a cookie', ipa: '/ə ˈkʊki/' },
+          { emoji: '🍰', text: 'a cake', ipa: '/ə keɪk/' },
+          { emoji: '🍩', text: 'a donut', ipa: '/ə ˈdəʊnʌt/' }
+        ]
+      },
+      {
+        title: 'an — 1 item (vowel sound: a, e, i, o, u)',
+        color: '#B8873A',
+        items: [
+          { emoji: '🍎', text: 'an apple', ipa: '/ən ˈæpəl/' },
+          { emoji: '🍊', text: 'an orange', ipa: '/ən ˈɒrɪndʒ/' },
+          { emoji: '🥚', text: 'an egg sandwich', ipa: '/ən eɡ ˈsænwɪdʒ/' },
+          { emoji: '🧁', text: 'an apple muffin', ipa: '/ən ˈæpəl ˈmʌfɪn/' },
+          { emoji: '🍦', text: 'an ice cream', ipa: '/ən ˈaɪs kriːm/' }
+        ]
+      },
+      {
+        title: 'some — drinks (liquids) & 2+ items',
+        color: '#3D6B52',
+        items: [
+          { emoji: '🍵', text: 'some tea', ipa: '/sʌm tiː/' },
+          { emoji: '☕', text: 'some coffee', ipa: '/sʌm ˈkɒfi/' },
+          { emoji: '💧', text: 'some water', ipa: '/sʌm ˈwɔːtər/' },
+          { emoji: '🧃', text: 'some orange juice', ipa: '/sʌm ˈɒrɪndʒ dʒuːs/' },
+          { emoji: '🥛', text: 'some milk', ipa: '/sʌm mɪlk/' },
+          { emoji: '🥪', text: 'some sandwiches', ipa: '/sʌm ˈsænwɪdʒɪz/' },
+          { emoji: '🍪', text: 'some cookies', ipa: '/sʌm ˈkʊkiz/' },
+          { emoji: '🧁', text: 'some muffins', ipa: '/sʌm ˈmʌfɪnz/' }
+        ]
+      },
+      {
+        title: 'Café Describing Words',
+        color: '#6E5A5E',
+        items: [
+          { emoji: '👨‍🍳', text: 'barista', ipa: '/bəˈriːstə/' },
+          { emoji: '😊', text: 'friendly', ipa: '/ˈfrendli/' },
+          { emoji: '🔥', text: 'warm', ipa: '/wɔːm/' },
+          { emoji: '✨', text: 'fresh', ipa: '/freʃ/' },
+          { emoji: '😋', text: 'tasty', ipa: '/ˈteɪsti/' }
+        ]
+      }
+    ];
+
+    const EX1_QUESTIONS = [
+      {
+        before: 'Can I have ',
+        after: ' muffin, please?',
+        options: ['a', 'an', 'some'],
+        answer: 'a',
+        tipOk: "Great! 'muffin' is 1 item and starts with a consonant sound.",
+        tipErr: "Hint: 'muffin' is 1 item and starts with 'm' (consonant sound)."
+      },
+      {
+        before: "I'd like ",
+        after: ' tea, please.',
+        options: ['a', 'an', 'some'],
+        answer: 'some',
+        tipOk: "Awesome! Tea is a drink (liquid), so we use 'some'.",
+        tipErr: "Hint: Tea is a drink (liquid). Which word do we use for drinks?"
+      },
+      {
+        before: 'There is ',
+        after: ' orange on the table.',
+        options: ['a', 'an', 'some'],
+        answer: 'an',
+        tipOk: "Well done! 'orange' starts with a vowel sound (o).",
+        tipErr: "Hint: 'orange' is 1 item and starts with the vowel 'o'."
+      },
+      {
+        before: 'Can I have ',
+        after: ' cookies, please?',
+        options: ['a', 'an', 'some'],
+        answer: 'some',
+        tipOk: "Correct! 'cookies' means 2+ items, so we use 'some'.",
+        tipErr: "Hint: 'cookies' ends in -s (more than 1 item)!"
+      },
+      {
+        before: "I'd like ",
+        after: ' egg sandwich, please.',
+        options: ['a', 'an', 'some'],
+        answer: 'an',
+        tipOk: "Spot on! 'egg' starts with a vowel sound (e).",
+        tipErr: "Hint: Look at the first letter of 'egg' — it's a vowel!"
+      },
+      {
+        before: 'Can I have ',
+        after: ' water, please?',
+        options: ['a', 'an', 'some'],
+        answer: 'some',
+        tipOk: "Great job! Water is a drink (liquid), so we use 'some'.",
+        tipErr: "Hint: Water is a liquid/drink."
+      },
+      {
+        before: 'There is ',
+        after: ' donut on the table.',
+        options: ['a', 'an', 'some'],
+        answer: 'a',
+        tipOk: "Yes! 'donut' is 1 item and starts with a consonant sound.",
+        tipErr: "Hint: 'donut' is 1 item and starts with 'd' (consonant)."
+      },
+      {
+        before: 'We would like ',
+        after: ' apple muffins, please.',
+        options: ['a', 'an', 'some'],
+        answer: 'some',
+        tipOk: "Brilliant! 'apple muffins' is 2+ items, so we use 'some'.",
+        tipErr: "Hint: Look at 'muffins' — it's plural (2+ items)!"
+      }
+    ];
+
+    const EX2_QUESTIONS = [
+      {
+        before: 'The coffee ',
+        after: ' warm.',
+        options: ['am', 'is', 'are'],
+        answer: 'is',
+        tipOk: "Great! 'The coffee' is 1 thing (it), so we use 'is'.",
+        tipErr: "Hint: 'The coffee' = it (singular)."
+      },
+      {
+        before: 'The cookies ',
+        after: ' fresh and tasty.',
+        options: ['am', 'is', 'are'],
+        answer: 'are',
+        tipOk: "Yes! 'The cookies' is 2+ things (they), so we use 'are'.",
+        tipErr: "Hint: 'cookies' is plural (more than 1)."
+      },
+      {
+        before: 'I ',
+        after: ' in a cozy London café.',
+        options: ['am', 'is', 'are'],
+        answer: 'am',
+        tipOk: "Perfect! We always say 'I am'.",
+        tipErr: "Hint: Which word always goes with 'I'?"
+      },
+      {
+        before: 'The barista ',
+        after: ' very friendly.',
+        options: ['am', 'is', 'are'],
+        answer: 'is',
+        tipOk: "Correct! 'The barista' is 1 person, so we use 'is'.",
+        tipErr: "Hint: 'The barista' is 1 person (he / she)."
+      },
+      {
+        before: 'The sandwiches ',
+        after: ' on the table.',
+        options: ['am', 'is', 'are'],
+        answer: 'are',
+        tipOk: "Awesome! 'The sandwiches' is 2+ items, so we use 'are'.",
+        tipErr: "Hint: 'sandwiches' is plural (they)."
+      }
+    ];
+
+    const EX3_PUZZLES = [
+      {
+        rude: 'Give me a cookie!',
+        target: ['Can I have', 'a cookie', ', please?'],
+        bank: ['a cookie', ', please?', 'Can I have'],
+        fullSentence: 'Can I have a cookie, please?'
+      },
+      {
+        rude: 'I like some orange juice.',
+        target: ["I'd like", 'some', 'orange juice', ', please.'],
+        bank: ['orange juice', ', please.', "I'd like", 'some'],
+        fullSentence: "I'd like some orange juice, please."
+      },
+      {
+        rude: 'Give me an apple muffin!',
+        target: ['Can I have', 'an', 'apple muffin', ', please?'],
+        bank: ['apple muffin', 'Can I have', ', please?', 'an'],
+        fullSentence: 'Can I have an apple muffin, please?'
+      },
+      {
+        rude: 'I like some tea.',
+        target: ["I'd like", 'some tea', ', please.'],
+        bank: [', please.', "I'd like", 'some tea'],
+        fullSentence: "I'd like some tea, please."
+      }
+    ];
+
+    const FOOD_MENU = [
+      { emoji: '🥐', label: 'a croissant' },
+      { emoji: '🧁', label: 'a muffin' },
+      { emoji: '🥚', label: 'an egg sandwich' },
+      { emoji: '🍎', label: 'an apple muffin' },
+      { emoji: '🍪', label: 'some cookies' },
+      { emoji: '🍩', label: 'a donut' }
+    ];
+
+    const DRINK_MENU = [
+      { emoji: '🍵', label: 'some tea' },
+      { emoji: '☕', label: 'some coffee' },
+      { emoji: '🧃', label: 'some orange juice' },
+      { emoji: '💧', label: 'some water' },
+      { emoji: '🥛', label: 'some milk' }
+    ];
+
+    // App State
+    const state = {
+      screen: 0, // 0..6
+      visited: new Set([0]),
+      ex1: EX1_QUESTIONS.map(() => ({ selected: null, solved: false })),
+      ex2: EX2_QUESTIONS.map(() => ({ selected: null, solved: false })),
+      ex3: EX3_PUZZLES.map(p => ({
+        tray: [],
+        available: p.bank.map((text, idx) => ({ id: idx, text })),
+        solved: false,
+        feedback: ''
+      })),
+      ex4: {
+        food: null,
+        drink: null
+      },
+      mood: '😊 Easy!',
+      sent: false
+    };
+
+    // =========================================================
+    // 3. SCORE CALCULATION
+    // =========================================================
+    function getScores() {
+      const ex1Score = state.ex1.filter(q => q.solved).length;
+      const ex2Score = state.ex2.filter(q => q.solved).length;
+      const ex3Score = state.ex3.filter(p => p.solved).length;
+      const ex4Score = (state.ex4.food ? 1 : 0) + (state.ex4.drink ? 1 : 0);
+      const total = ex1Score + ex2Score + ex3Score + ex4Score;
+      return { ex1Score, ex2Score, ex3Score, ex4Score, total };
+    }
+
+    function updateScorePill() {
+      const { total } = getScores();
+      document.getElementById('scorePill').textContent = `⭐ ${total} / 19`;
+    }
+
+    // =========================================================
+    // 4. NAVIGATION & RENDERING
+    // =========================================================
+    function goToScreen(idx) {
+      if (idx < 0 || idx > 6) return;
+      state.screen = idx;
+      state.visited.add(idx);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goPrev() {
+      goToScreen(state.screen - 1);
+    }
+
+    function goNext() {
+      goToScreen(state.screen + 1);
+    }
+
+    function renderProgressDots() {
+      const wrap = document.getElementById('progressDots');
+      wrap.innerHTML = SCREEN_NAMES.map((name, i) => {
+        const cls = i === state.screen ? 'dot active' : (state.visited.has(i) ? 'dot visited' : 'dot');
+        return `<button class="${cls}" type="button" title="${i + 1}. ${name}" aria-label="Go to ${name}" onclick="goToScreen(${i})"></button>`;
+      }).join('');
+    }
+
+    function renderBottomNav() {
+      document.getElementById('prevBtn').disabled = state.screen === 0;
+      document.getElementById('nextBtn').disabled = state.screen === 6;
+      document.getElementById('navCounter').textContent = `${state.screen + 1} / 7 · ${SCREEN_NAMES[state.screen]}`;
+    }
+
+    function render() {
+      updateScorePill();
+      renderProgressDots();
+      renderBottomNav();
+
+      const card = document.getElementById('stageCard');
+      // Re-trigger subtle animation
+      card.style.animation = 'none';
+      void card.offsetWidth;
+      card.style.animation = '';
+
+      switch (state.screen) {
+        case 0: card.innerHTML = renderScreen1(); break;
+        case 1: card.innerHTML = renderScreen2(); break;
+        case 2: card.innerHTML = renderScreen3(); break;
+        case 3: card.innerHTML = renderScreen4(); break;
+        case 4: card.innerHTML = renderScreen5(); break;
+        case 5: card.innerHTML = renderScreen6(); break;
+        case 6: card.innerHTML = renderScreen7(); break;
+      }
+    }
+
+    // =========================================================
+    // SCREEN 1: GRAMMAR CHEAT SHEET
+    // =========================================================
+    function renderScreen1() {
+      return `
+        <span class="screen-label">SCREEN 1 · GRAMMAR CHEAT SHEET</span>
+        <h1 class="screen-title">Quick Review Before You Start</h1>
+        <p class="screen-subtitle">Tap any example to hear it in English!</p>
+
+        <div class="schema-section">
+          <div class="schema-heading">1. Choosing a, an, or some</div>
+          <div class="grid-3">
+            <div class="grammar-box">
+              <span class="badge badge-wine">a</span>
+              <div class="grammar-rule">1 item + consonant sound</div>
+              <ul class="example-list">
+                <li class="example-item" onclick="speakText('a croissant')"><span>🥐 <b>a</b> croissant</span><span>🔊</span></li>
+                <li class="example-item" onclick="speakText('a muffin')"><span>🧁 <b>a</b> muffin</span><span>🔊</span></li>
+                <li class="example-item" onclick="speakText('a sandwich')"><span>🥪 <b>a</b> sandwich</span><span>🔊</span></li>
+              </ul>
+            </div>
+            <div class="grammar-box">
+              <span class="badge badge-gold">an</span>
+              <div class="grammar-rule">1 item + vowel sound (a, e, i, o, u)</div>
+              <ul class="example-list">
+                <li class="example-item" onclick="speakText('an apple')"><span>🍎 <b>an</b> apple</span><span>🔊</span></li>
+                <li class="example-item" onclick="speakText('an orange')"><span>🍊 <b>an</b> orange</span><span>🔊</span></li>
+                <li class="example-item" onclick="speakText('an egg sandwich')"><span>🥚 <b>an</b> egg sandwich</span><span>🔊</span></li>
+              </ul>
+            </div>
+            <div class="grammar-box">
+              <span class="badge badge-green">some</span>
+              <div class="grammar-rule">Drinks (liquids) OR 2+ items</div>
+              <ul class="example-list">
+                <li class="example-item" onclick="speakText('some tea')"><span>🍵 <b>some</b> tea</span><span>🔊</span></li>
+                <li class="example-item" onclick="speakText('some orange juice')"><span>🍊 <b>some</b> orange juice</span><span>🔊</span></li>
+                <li class="example-item" onclick="speakText('some sandwiches')"><span>🥪 <b>some</b> sandwiches</span><span>🔊</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="schema-section">
+          <div class="schema-heading">2. Using am, is, or are</div>
+          <div class="be-pills">
+            <div class="be-pill" onclick="speakText('I am in a café.')">
+              <div class="be-pill-top">I → am 🔊</div>
+              <div class="be-pill-ex">I <b>am</b> in a café.</div>
+            </div>
+            <div class="be-pill" onclick="speakText('The barista is friendly.')">
+              <div class="be-pill-top">1 person / thing → is 🔊</div>
+              <div class="be-pill-ex">The barista <b>is</b> friendly.</div>
+            </div>
+            <div class="be-pill" onclick="speakText('The muffins are warm.')">
+              <div class="be-pill-top">2+ things / you / we / they → are 🔊</div>
+              <div class="be-pill-ex">The muffins <b>are</b> warm.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="schema-section">
+          <div class="schema-heading">3. How to Order Politely in London</div>
+          <div class="formula-box">
+            <span class="f-chip f-wine">Can I have</span>
+            <span class="f-arrow">→</span>
+            <span class="f-chip f-gold">a / an / some + food / drink</span>
+            <span class="f-arrow">→</span>
+            <span class="f-chip f-green">, please?</span>
+          </div>
+          <div class="formula-box">
+            <span class="f-chip f-wine">I'd like</span>
+            <span class="f-arrow">→</span>
+            <span class="f-chip f-gold">a / an / some + food / drink</span>
+            <span class="f-arrow">→</span>
+            <span class="f-chip f-green">, please.</span>
+          </div>
+          <div class="trap-fix-grid">
+            <div class="trap-card">
+              <div class="trap-line">❌ Too direct: Give me a muffin!</div>
+              <div class="fix-line" onclick="speakText('Can I have a muffin, please?')">✅ Polite: Can I have a muffin, please? 🔊</div>
+            </div>
+            <div class="trap-card">
+              <div class="trap-line">❌ Missing word: I like some tea.</div>
+              <div class="fix-line" onclick="speakText('I would like some tea, please.')">✅ Polite: I'd like some tea, please. 🔊</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // SCREEN 2: WORD BANK
+    // =========================================================
+    function renderScreen2() {
+      const groupsHtml = WORD_BANK.map(g => `
+        <div class="wb-group">
+          <div class="wb-header">
+            <span class="wb-dot" style="background:${g.color}"></span>
+            <span>${g.title}</span>
+          </div>
+          <div class="wb-grid">
+            ${g.items.map(item => `
+              <button class="word-card" type="button" onclick="speakText('${item.text.replace(/'/g, "\\'")}', this)">
+                <span class="word-emoji">${item.emoji}</span>
+                <span class="word-info">
+                  <span class="word-en">${item.text}</span>
+                  <span class="word-ipa">${item.ipa}</span>
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <span class="screen-label">SCREEN 2 · WORD BANK</span>
+        <h1 class="screen-title">Café Words — Tap to Listen</h1>
+        <p class="screen-subtitle">Use these words to help you with the exercises. Tap any card to hear it!</p>
+        ${groupsHtml}
+      `;
+    }
+
+    // =========================================================
+    // SCREEN 3: EXERCISE 1 (a / an / some)
+    // =========================================================
+    function renderScreen3() {
+      const cardsHtml = EX1_QUESTIONS.map((q, i) => {
+        const st = state.ex1[i];
+        const cardCls = st.solved ? 'q-card correct' : (st.selected && st.selected !== q.answer ? 'q-card wrong' : 'q-card');
+        const blankText = st.selected ? st.selected : '____';
+        const fullAudio = `${q.before}${st.solved ? q.answer : q.answer}${q.after}`.replace(/'/g, "\\'");
+
+        let fbHtml = '';
+        if (st.solved) {
+          fbHtml = `<div class="q-feedback ok">✅ ${q.tipOk}</div>`;
+        } else if (st.selected) {
+          fbHtml = `<div class="q-feedback err">❌ ${q.tipErr}</div>`;
+        }
+
+        return `
+          <div class="${cardCls}">
+            <div class="q-top">
+              <div class="q-sentence">${i + 1}. ${q.before}<span class="blank-slot">${blankText}</span>${q.after}</div>
+              <button class="speak-btn icon-only" type="button" title="Listen" onclick="speakText('${fullAudio}')">🔊</button>
+            </div>
+            <div class="q-options">
+              ${q.options.map(opt => {
+                let btnCls = 'opt-btn';
+                if (st.selected === opt) {
+                  btnCls += opt === q.answer ? ' selected-correct' : ' selected-wrong';
+                }
+                return `<button class="${btnCls}" type="button" onclick="answerEx1(${i}, '${opt}')">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <span class="screen-label">SCREEN 3 · EXERCISE 1</span>
+        <h1 class="screen-title">Choose a, an, or some</h1>
+        <p class="screen-subtitle">Tap the best word to complete each café sentence. (8 stars)</p>
+        <div class="q-list">${cardsHtml}</div>
+      `;
+    }
+
+    function answerEx1(idx, choice) {
+      const q = EX1_QUESTIONS[idx];
+      const st = state.ex1[idx];
+      if (st.solved) return;
+      st.selected = choice;
+      if (choice === q.answer) {
+        st.solved = true;
+        speakText(`${q.before}${q.answer}${q.after}`);
+      }
+      render();
+    }
+
+    // =========================================================
+    // SCREEN 4: EXERCISE 2 (am / is / are)
+    // =========================================================
+    function renderScreen4() {
+      const cardsHtml = EX2_QUESTIONS.map((q, i) => {
+        const st = state.ex2[i];
+        const cardCls = st.solved ? 'q-card correct' : (st.selected && st.selected !== q.answer ? 'q-card wrong' : 'q-card');
+        const blankText = st.selected ? st.selected : '____';
+        const fullAudio = `${q.before}${q.answer}${q.after}`.replace(/'/g, "\\'");
+
+        let fbHtml = '';
+        if (st.solved) {
+          fbHtml = `<div class="q-feedback ok">✅ ${q.tipOk}</div>`;
+        } else if (st.selected) {
+          fbHtml = `<div class="q-feedback err">❌ ${q.tipErr}</div>`;
+        }
+
+        return `
+          <div class="${cardCls}">
+            <div class="q-top">
+              <div class="q-sentence">${i + 1}. ${q.before}<span class="blank-slot">${blankText}</span>${q.after}</div>
+              <button class="speak-btn icon-only" type="button" title="Listen" onclick="speakText('${fullAudio}')">🔊</button>
+            </div>
+            <div class="q-options">
+              ${q.options.map(opt => {
+                let btnCls = 'opt-btn';
+                if (st.selected === opt) {
+                  btnCls += opt === q.answer ? ' selected-correct' : ' selected-wrong';
+                }
+                return `<button class="${btnCls}" type="button" onclick="answerEx2(${i}, '${opt}')">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <span class="screen-label">SCREEN 4 · EXERCISE 2</span>
+        <h1 class="screen-title">Choose am, is, or are</h1>
+        <p class="screen-subtitle">Remember: I am · 1 thing is · 2+ things are. (5 stars)</p>
+        <div class="q-list">${cardsHtml}</div>
+      `;
+    }
+
+    function answerEx2(idx, choice) {
+      const q = EX2_QUESTIONS[idx];
+      const st = state.ex2[idx];
+      if (st.solved) return;
+      st.selected = choice;
+      if (choice === q.answer) {
+        st.solved = true;
+        speakText(`${q.before}${q.answer}${q.after}`);
+      }
+      render();
+    }
+
+    // =========================================================
+    // SCREEN 5: EXERCISE 3 (MAKE IT POLITE — WORD TILES)
+    // =========================================================
+    function renderScreen5() {
+      const puzzlesHtml = EX3_PUZZLES.map((p, idx) => {
+        const st = state.ex3[idx];
+        const trayHtml = st.tray.length === 0
+          ? `<span class="tray-placeholder">Tap the tiles below to build the polite sentence...</span>`
+          : st.tray.map((tile, tIdx) => `
+              <button class="word-tile in-tray" type="button" onclick="removeTile(${idx}, ${tIdx})">${tile.text}</button>
+            `).join('');
+
+        const bankHtml = st.available.map((tile, bIdx) => `
+          <button class="word-tile" type="button" onclick="addTile(${idx}, ${bIdx})">${tile.text}</button>
+        `).join('');
+
+        const safeSentence = p.fullSentence.replace(/'/g, "\\'");
+
+        return `
+          <div class="puzzle-card ${st.solved ? 'solved' : ''}">
+            <div class="puzzle-prompt">
+              <span>${idx + 1}. Fix: ❌ ${p.rude}</span>
+              ${st.solved ? `<button class="speak-btn" type="button" onclick="speakText('${safeSentence}')">🔊 Listen</button>` : ''}
+            </div>
+            <div class="answer-tray">${trayHtml}</div>
+            ${!st.solved ? `<div class="tile-bank">${bankHtml}</div>` : ''}
+            <div class="puzzle-actions">
+              ${!st.solved ? `
+                <button class="btn-sm primary" type="button" onclick="checkPuzzle(${idx})">Check ✓</button>
+                <button class="btn-sm" type="button" onclick="resetPuzzle(${idx})">Reset ↺</button>
+              ` : ''}
+            </div>
+            ${st.feedback ? `<div class="q-feedback ${st.solved ? 'ok' : 'err'}">${st.feedback}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <span class="screen-label">SCREEN 5 · EXERCISE 3</span>
+        <h1 class="screen-title">Make the Order Polite!</h1>
+        <p class="screen-subtitle">Tap the word tiles in the right order to fix each rude or unfinished order. (4 stars)</p>
+        <div class="puzzle-list">${puzzlesHtml}</div>
+      `;
+    }
+
+    function addTile(pIdx, bankIdx) {
+      const st = state.ex3[pIdx];
+      if (st.solved) return;
+      const [tile] = st.available.splice(bankIdx, 1);
+      if (tile) {
+        st.tray.push(tile);
+        st.feedback = '';
+        render();
+      }
+    }
+
+    function removeTile(pIdx, trayIdx) {
+      const st = state.ex3[pIdx];
+      if (st.solved) return;
+      const [tile] = st.tray.splice(trayIdx, 1);
+      if (tile) {
+        st.available.push(tile);
+        st.feedback = '';
+        render();
+      }
+    }
+
+    function resetPuzzle(pIdx) {
+      const p = EX3_PUZZLES[pIdx];
+      const st = state.ex3[pIdx];
+      if (st.solved) return;
+      st.tray = [];
+      st.available = p.bank.map((text, idx) => ({ id: idx, text }));
+      st.feedback = '';
+      render();
+    }
+
+    function checkPuzzle(pIdx) {
+      const p = EX3_PUZZLES[pIdx];
+      const st = state.ex3[pIdx];
+      if (st.solved) return;
+
+      if (st.tray.length !== p.target.length) {
+        st.feedback = '❌ Tap all the word tiles first, then press Check!';
+        render();
+        return;
+      }
+
+      const built = st.tray.map(t => t.text);
+      const isRight = built.every((val, i) => val === p.target[i]);
+      if (isRight) {
+        st.solved = true;
+        st.feedback = `✅ Lovely and polite! "${p.fullSentence}"`;
+        speakText(p.fullSentence);
+      } else {
+        st.feedback = '❌ Not quite! Remember: start with "Can I have" or "I\'d like" and end with ", please".';
+      }
+      render();
+    }
+
+    // =========================================================
+    // SCREEN 6: EXERCISE 4 (YOUR LONDON CAFÉ ORDER)
+    // =========================================================
+    function renderScreen6() {
+      const foodVal = state.ex4.food || '...';
+      const drinkVal = state.ex4.drink || '...';
+      const line1 = state.ex4.food ? `Can I have ${state.ex4.food}, please?` : 'Can I have a muffin, please?';
+      const line2 = state.ex4.drink ? `I'd like ${state.ex4.drink}, please.` : "I'd like some tea, please.";
+
+      const foodHtml = FOOD_MENU.map(item => `
+        <button class="menu-item ${state.ex4.food === item.label ? 'selected' : ''}" type="button" onclick="pickFood('${item.label}')">
+          <span class="menu-emoji">${item.emoji}</span>
+          <span class="menu-label">${item.label}</span>
+        </button>
+      `).join('');
+
+      const drinkHtml = DRINK_MENU.map(item => `
+        <button class="menu-item ${state.ex4.drink === item.label ? 'selected' : ''}" type="button" onclick="pickDrink('${item.label}')">
+          <span class="menu-emoji">${item.emoji}</span>
+          <span class="menu-label">${item.label}</span>
+        </button>
+      `).join('');
+
+      return `
+        <span class="screen-label">SCREEN 6 · EXERCISE 4</span>
+        <h1 class="screen-title">Build Your Own London Café Order</h1>
+        <p class="screen-subtitle">Tap 1 food item and 1 drink from the menu to create your polite London order, then listen and read it aloud! (2 stars)</p>
+
+        <div class="builder-step">
+          <div class="step-title">Step 1 — Pick 1 Food Item:</div>
+          <div class="menu-grid">${foodHtml}</div>
+        </div>
+
+        <div class="builder-step">
+          <div class="step-title">Step 2 — Pick 1 Drink:</div>
+          <div class="menu-grid">${drinkHtml}</div>
+        </div>
+
+        <div class="order-result-card">
+          <div class="order-result-title">Your Polite London Order ☕</div>
+          <div class="order-line">
+            <span>1. Can I have <span class="order-highlight">${foodVal}</span>, please?</span>
+            <button class="speak-btn icon-only" type="button" onclick="speakText('${line1.replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+          <div class="order-line">
+            <span>2. I'd like <span class="order-highlight">${drinkVal}</span>, please.</span>
+            <button class="speak-btn icon-only" type="button" onclick="speakText('${line2.replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+          <button class="full-order-btn" type="button" onclick="listenFullOrder()">🔊 Listen to My Full Order</button>
+        </div>
+      `;
+    }
+
+    function pickFood(label) {
+      state.ex4.food = label;
+      speakText(`Can I have ${label}, please?`);
+      render();
+    }
+
+    function pickDrink(label) {
+      state.ex4.drink = label;
+      speakText(`I'd like ${label}, please.`);
+      render();
+    }
+
+    function listenFullOrder() {
+      const f = state.ex4.food || 'a croissant';
+      const d = state.ex4.drink || 'some tea';
+      speakText(`Can I have ${f}, please? And I'd like ${d}, please.`);
+    }
+
+    // =========================================================
+    // SCREEN 7: FINISH & SEND TO TEACHER
+    // =========================================================
+    function renderScreen7() {
+      const { ex1Score, ex2Score, ex3Score, ex4Score, total } = getScores();
+      const myOrderText = (state.ex4.food || state.ex4.drink)
+        ? `1. Can I have ${state.ex4.food || '...'}, please? · 2. I'd like ${state.ex4.drink || '...'}, please.`
+        : 'Not selected yet';
+
+      const moods = ['😊 Easy!', '👍 Good!', '🤔 A bit tricky'];
+
+      return `
+        <span class="screen-label">SCREEN 7 · FINISH</span>
+        <h1 class="screen-title">Great Job, Alina! 🎉</h1>
+        <p class="screen-subtitle">Check your stars below and send your homework to your teacher.</p>
+
+        <div class="finish-hero">
+          <div class="big-score">⭐ ${total} / 19</div>
+          <div class="score-sub">${total >= 15 ? 'Amazing London café English!' : 'Nice work! You can go back and finish any missed stars anytime.'}</div>
+        </div>
+
+        <div class="breakdown-grid">
+          <div class="bd-card">
+            <div class="bd-label">Exercise 1 (a / an / some)</div>
+            <div class="bd-val">${ex1Score} / 8</div>
+          </div>
+          <div class="bd-card">
+            <div class="bd-label">Exercise 2 (am / is / are)</div>
+            <div class="bd-val">${ex2Score} / 5</div>
+          </div>
+          <div class="bd-card">
+            <div class="bd-label">Exercise 3 (Make It Polite)</div>
+            <div class="bd-val">${ex3Score} / 4</div>
+          </div>
+          <div class="bd-card">
+            <div class="bd-label">Exercise 4 (My Café Order)</div>
+            <div class="bd-val">${ex4Score} / 2</div>
+            <div class="bd-order-text">${myOrderText}</div>
+          </div>
+        </div>
+
+        <div class="mood-section">
+          <div class="mood-title">How was this homework? Tap one:</div>
+          <div class="mood-row">
+            ${moods.map(m => `
+              <button class="mood-btn ${state.mood === m ? 'selected' : ''}" type="button" onclick="selectMood('${m}')">${m}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <button id="sendBtn" class="send-btn" type="button" onclick="sendHomework()" ${state.sent ? 'disabled' : ''}>
+          ${state.sent ? '✅ Homework Sent!' : 'Send Homework to Teacher ✉️'}
+        </button>
+
+        <div id="sendStatus" class="send-status ${state.sent ? 'success' : ''}">
+          ${state.sent ? '✅ Sent! Your teacher got your homework.' : ''}
+        </div>
+      `;
+    }
+
+    function selectMood(m) {
+      state.mood = m;
+      render();
+    }
+
+    async function sendHomework() {
+      const btn = document.getElementById('sendBtn');
+      const statusEl = document.getElementById('sendStatus');
+      const { ex1Score, ex2Score, ex3Score, ex4Score, total } = getScores();
+
+      const orderSummary = (state.ex4.food || state.ex4.drink)
+        ? `Can I have ${state.ex4.food || 'not selected'}, please? / I'd like ${state.ex4.drink || 'not selected'}, please.`
+        : 'Not selected';
+
+      const payload = {
+        student: 'Alina',
+        homework: 'At a Cozy London Café — Homework',
+        score: `${total} / 19`,
+        mood: state.mood,
+        exercise_1_a_an_some: `${ex1Score} / 8`,
+        exercise_2_am_is_are: `${ex2Score} / 5`,
+        exercise_3_polite_order: `${ex3Score} / 4`,
+        exercise_4_my_order: orderSummary
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      statusEl.className = 'send-status';
+      statusEl.textContent = '';
+
+      try {
+        const res = await fetch('https://formspree.io/f/xqpqnvkk', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          state.sent = true;
+          btn.textContent = '✅ Homework Sent!';
+          statusEl.className = 'send-status success';
+          statusEl.textContent = '✅ Sent! Your teacher got your homework.';
+        } else {
+          throw new Error('Server error');
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Send Homework to Teacher ✉️';
+        statusEl.className = 'send-status error';
+        statusEl.textContent = '⚠️ Could not send right now. Please check your internet connection and tap Send again, or take a screenshot of this page for your teacher.';
+      }
+    }
+
+    // Initial render
+    window.onload = function () {
+      loadEnglishVoices();
+      render();
+    };
+  </script>
+</body>
+</html>
